@@ -1,0 +1,15 @@
+<section class="color-box">
+  <h2>Exercice Couleur</h2>
+
+  <div class="color-box__controls">
+    <input
+      #c
+      type="text"
+      (input)="changeColor(c.value)"
+      placeholder="Entrez une couleur ou un code HEX"
+    />
+    <button type="button" (click)="resetColor()">Reset</button>
+  </div>
+
+  <div class="color-box__preview" [style.backgroundColor]="color"></div>
+</section>

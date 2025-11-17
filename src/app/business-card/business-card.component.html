@@ -1,0 +1,54 @@
+<section class="business-card">
+  <h2>Exercice Carte de Visite</h2>
+
+  <div class="business-card__container">
+    <div class="business-card__form-panel">
+      <h3>Formulaire</h3>
+      <div class="business-card__form-grid">
+        <label>
+          Nom
+          <input [(ngModel)]="name" placeholder="example" />
+        </label>
+        <label>
+          Job
+          <input [(ngModel)]="job" placeholder="Teacher" />
+        </label>
+        <label>
+          Email
+          <input [(ngModel)]="email" placeholder="example@example.com" />
+        </label>
+        <label>
+          Tel
+          <input [(ngModel)]="phone" placeholder="+33 0 00 00 00 00" />
+        </label>
+        <label>
+          Photo (path)
+          <input #photoPath placeholder="assets/img/profile.png" />
+        </label>
+      </div>
+    </div>
+
+    <article class="business-card__preview">
+      <div class="business-card__banner"></div>
+      <div class="business-card__avatar">
+        <img
+          [src]="photoPath.value || 'https://i.pravatar.cc/150?u=card-default'"
+          [alt]="name || 'Nom Prénom'"
+        />
+      </div>
+      <div class="business-card__body">
+        <h3>{{ name || 'exmaple' }}</h3>
+        <p class="business-card__job">{{ job || 'Teacher' }}</p>
+        <p class="business-card__quote">
+          "{{ job ? 'Always ready for a new challenge as ' + job : 'I give my best on every mission.' }}"
+        </p>
+        <ul class="business-card__details">
+          <li><strong>Email :</strong> {{ email || 'email@example.com' }}</li>
+          <li><strong>Téléphone :</strong> {{ phone || '+33 0 00 00 00 00' }}</li>
+          <li><strong>Path :</strong> {{ photoPath.value || 'https://i.pravatar.cc/150?u=card-default' }}</li>
+        </ul>
+        <span class="business-card__footer">↺ Auto Rotation</span>
+      </div>
+    </article>
+  </div>
+</section>

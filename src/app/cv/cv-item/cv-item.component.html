@@ -1,0 +1,6 @@
+<button class="cv-item" type="button" (click)="select()">
+  <img class="cv-item__avatar" [src]="cv.path" [alt]="cv.firstname" />
+  <span class="cv-item__name">
+    {{ cv.firstname }} {{ cv.name | uppercase }}
+  </span>
+</button>

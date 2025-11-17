@@ -1,0 +1,16 @@
+<section class="cv">
+  <h2>Exercice CV</h2>
+
+  <div class="cv__layout">
+    <app-cv-list
+      class="cv__list"
+      [cvs]="cvs"
+      (selected)="onSelect($event)"
+    ></app-cv-list>
+
+    <app-cv-detail
+      class="cv__detail"
+      [cv]="selectedCv"
+    ></app-cv-detail>
+  </div>
+</section>

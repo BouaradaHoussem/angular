@@ -1,0 +1,19 @@
+<div class="cv-detail">
+  <ng-container *ngIf="cv; else empty">
+    <div class="cv-detail__header">
+      <img class="cv-detail__avatar" [src]="cv.path" [alt]="cv.firstname" />
+      <h3>{{ cv.firstname }} {{ cv.name }}</h3>
+      <p>{{ cv.job }}</p>
+    </div>
+
+    <ul class="cv-detail__info">
+      <li><strong>Âge :</strong> {{ cv.age }}</li>
+      <li><strong>CIN :</strong> {{ cv.cin }}</li>
+      <li><strong>ID :</strong> {{ cv.id }}</li>
+    </ul>
+  </ng-container>
+
+  <ng-template #empty>
+    <p class="cv-detail__empty">Sélectionnez un CV pour voir les détails.</p>
+  </ng-template>
+</div>
