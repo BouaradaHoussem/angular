@@ -1,13 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Cv } from './models/cv.model';
+import { CvListComponent } from './cv-list/cv-list.component';
+import { CvDetailComponent } from './cv-detail/cv-detail.component';
 
 @Component({
   selector: 'app-cv',
-  templateUrl: './cv.component.html',
-  standalone: false
+  standalone: true,
+  imports: [CommonModule, CvListComponent, CvDetailComponent],
+  templateUrl: './cv.component.html'
 })
 export class CvComponent {
-  cvs: Cv[] = [
+  readonly cvs = signal<Cv[]>([
     {
       id: 1,
       name: 'Bouarada',
@@ -35,11 +39,11 @@ export class CvComponent {
       job: 'Fullstack Dev',
       path: 'https://images.generated.photos/2b4374b38fb6a3c6a0daac82466e0e5c1cb1fe3f/rs:fit:512:512/czM6Ly9p/bWFnZXMvYXNzZXQv/aWQvMTA1Nzg5OS5q/cGc.jpg'
     }
-  ];
+  ]);
 
-  selectedCv: Cv | null = null;
+  readonly selectedCv = signal<Cv | null>(null);
 
   onSelect(cv: Cv) {
-    this.selectedCv = cv;
+    this.selectedCv.set(cv);
   }
 }

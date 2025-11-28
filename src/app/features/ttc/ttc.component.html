@@ -1,0 +1,58 @@
+<section class="ttc">
+  <h2>Exercice TTC</h2>
+
+  <div class="ttc__card">
+    <div class="ttc__inputs">
+      <label class="ttc__field">
+        <span>Prix HT</span>
+        <input
+          type="number"
+          [ngModel]="priceHt()"
+          (ngModelChange)="priceHt.set($event)"
+          min="0"
+          step="0.01"
+        />
+      </label>
+
+      <label class="ttc__field">
+        <span>Quantité</span>
+        <input
+          type="number"
+          [ngModel]="quantity()"
+          (ngModelChange)="quantity.set($event)"
+          min="1"
+          step="1"
+        />
+      </label>
+
+      <label class="ttc__field">
+        <span>TVA (%)</span>
+        <input
+          type="number"
+          [ngModel]="tva()"
+          (ngModelChange)="tva.set($event)"
+          min="0"
+          step="0.1"
+        />
+      </label>
+    </div>
+
+    <div class="ttc__results">
+      <div class="ttc__result ttc__result--highlight">
+        <p>Prix total TTC</p>
+        <strong>{{ totalTtc() | currency:'EUR' }}</strong>
+      </div>
+
+      <div class="ttc__result">
+        <p>Prix unitaire TTC</p>
+        <strong>{{ unitPriceTtc() | currency:'EUR' }}</strong>
+      </div>
+
+      <div class="ttc__result ttc__result--discount">
+        <p>Remise</p>
+        <span>{{ (discountRate() * 100) | number:'1.0-0' }}%</span>
+        <strong>{{ discountAmount() | currency:'EUR' }}</strong>
+      </div>
+    </div>
+  </div>
+</section>

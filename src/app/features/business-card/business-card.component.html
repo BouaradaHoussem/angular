@@ -7,19 +7,19 @@
       <div class="business-card__form-grid">
         <label>
           Nom
-          <input [(ngModel)]="name" placeholder="example" />
+          <input [ngModel]="name()" (ngModelChange)="name.set($event)" placeholder="example" />
         </label>
         <label>
           Job
-          <input [(ngModel)]="job" placeholder="Teacher" />
+          <input [ngModel]="job()" (ngModelChange)="job.set($event)" placeholder="Teacher" />
         </label>
         <label>
           Email
-          <input [(ngModel)]="email" placeholder="example@example.com" />
+          <input [ngModel]="email()" (ngModelChange)="email.set($event)" placeholder="example@example.com" />
         </label>
         <label>
           Tel
-          <input [(ngModel)]="phone" placeholder="+33 0 00 00 00 00" />
+          <input [ngModel]="phone()" (ngModelChange)="phone.set($event)" placeholder="+33 0 00 00 00 00" />
         </label>
         <label>
           Photo (path)
@@ -33,18 +33,18 @@
       <div class="business-card__avatar">
         <img
           [src]="photoPath.value || 'https://i.pravatar.cc/150?u=card-default'"
-          [alt]="name || 'Nom Prénom'"
+          [alt]="name() || 'Nom Prénom'"
         />
       </div>
       <div class="business-card__body">
-        <h3>{{ name || 'exmaple' }}</h3>
-        <p class="business-card__job">{{ job || 'Teacher' }}</p>
+        <h3>{{ displayName() }}</h3>
+        <p class="business-card__job">{{ displayJob() }}</p>
         <p class="business-card__quote">
-          "{{ job ? 'Always ready for a new challenge as ' + job : 'I give my best on every mission.' }}"
+          "{{ quote() }}"
         </p>
         <ul class="business-card__details">
-          <li><strong>Email :</strong> {{ email || 'email@example.com' }}</li>
-          <li><strong>Téléphone :</strong> {{ phone || '+33 0 00 00 00 00' }}</li>
+          <li><strong>Email :</strong> {{ displayEmail() }}</li>
+          <li><strong>Téléphone :</strong> {{ displayPhone() }}</li>
           <li><strong>Path :</strong> {{ photoPath.value || 'https://i.pravatar.cc/150?u=card-default' }}</li>
         </ul>
         <span class="business-card__footer">↺ Auto Rotation</span>

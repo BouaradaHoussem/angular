@@ -1,8 +1,8 @@
 <div class="cv-detail">
-  <ng-container *ngIf="cv; else empty">
+  <ng-container *ngIf="currentCv() as cv; else empty">
     <div class="cv-detail__header">
       <img class="cv-detail__avatar" [src]="cv.path" [alt]="cv.firstname" />
-      <h3>{{ cv.firstname }} {{ cv.name }}</h3>
+      <h3>{{ fullName() }}</h3>
       <p>{{ cv.job }}</p>
     </div>
 

@@ -1,0 +1,30 @@
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.app-nav a {
+  text-decoration: none;
+  color: inherit;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.9rem;
+}
+
+.app-nav a.active {
+  background-color: #222;
+  color: #fff;
+}
+
+.app-content {
+  display: block;
+}

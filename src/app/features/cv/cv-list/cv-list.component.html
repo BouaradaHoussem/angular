@@ -2,7 +2,7 @@
   <h3>Liste des CV</h3>
   <div class="cv-list__items">
     <app-cv-item
-      *ngFor="let cv of cvs"
+      *ngFor="let cv of cvs; trackBy: trackByCvId"
       [cv]="cv"
       (clicked)="onSelect(cv)"
     ></app-cv-item>
